@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Kushagra Tandon</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <header class="top">
+    <a href="index.html">Kushagra Tandon</a>
+    <div><a href="index.html#work">Back</a><a href="assets/Resume.pdf">Résumé</a></div>
+  </header>
+  <main>
+    <h1 class="stop">Work</h1>
+      <section id="redline" class="stop project" data-name="Redline">
+        <video muted loop playsinline preload="none" poster="media/redline.jpg" src="media/redline.mp4" width="1200" height="676" aria-label="Redline comparing two models and advising not to ship the newer one"></video>
+        <div>
+          <h2>Redline</h2>
+          <p>Runs the same safety tests on two versions of a model and says whether to ship. On a real run it blocked a fine-tune over four severe failures.</p>
+          <p class="stack">Python, FastAPI, Postgres. On PyPI.</p>
+          <a href="https://github.com/kush0o7/Redline-Agent-Safety-Eval">Code</a>
+          <a href="https://kush0o7.github.io/Redline-Agent-Safety-Eval/sample-report.html">Sample report</a>
+        </div>
+      </section>
+
+      <section id="quantum" class="stop project" data-name="quantum-scan">
+        <video muted loop playsinline preload="none" poster="media/quantum.jpg" src="media/quantum.mp4" width="1200" height="750" aria-label="quantum-scan running in a terminal and listing at-risk encryption"></video>
+        <div>
+          <h2>quantum-scan</h2>
+          <p>Finds the encryption in your code that quantum computers will break, and suggests what to use instead. Runs on your machine.</p>
+          <p class="stack">Python, MCP server, GitHub Actions. On PyPI.</p>
+          <a href="https://github.com/kush0o7/quantum-scan">Code</a>
+          <a href="https://kush0o7.github.io/quantum-scan/">Website</a>
+        </div>
+      </section>
+
+      <section id="longshot" class="stop project" data-name="Longshot">
+        <video muted loop playsinline preload="none" poster="media/longshot.jpg" src="media/longshot.mp4" width="1200" height="750" aria-label="An order book rebuilt from a recorded market feed"></video>
+        <div>
+          <h2>Longshot</h2>
+          <p>A Rust engine that records live prediction-market order books and replays them exactly. In a 10-minute run it recorded 344,494 messages with none dropped.</p>
+          <p class="stack">Rust. Next: testing whether long-shot contracts are overpriced.</p>
+          <a href="https://github.com/kush0o7/longshot">Code</a>
+        </div>
+      </section>
+
+      <section id="constitutional" class="stop project" data-name="Safety agent">
+        <video muted loop playsinline preload="none" poster="media/constitutional.jpg" src="media/constitutional.mp4" width="1200" height="750" aria-label="Requests being allowed, cautioned or refused by written rules"></video>
+        <div>
+          <h2>Constitutional Safety Agent</h2>
+          <p>Checks each request against rules written in code, so a clever prompt can’t switch them off.</p>
+          <p class="stack">FastAPI, React, scikit-learn.</p>
+          <a href="https://github.com/kush0o7/Constitutional-Safety-Agent">Code</a>
+        </div>
+      </section>
+
+      <section id="voice" class="stop project" data-name="Voice AI">
+        <video muted loop playsinline preload="none" poster="media/voice.jpg" src="media/voice.mp4" width="1200" height="750" aria-label="Illustration of a chat that books a visit and continues as a phone call"></video>
+        <div>
+          <h2>Voice scheduling assistant</h2>
+          <p>Books appointments by chat, then carries the conversation on to a phone call.</p>
+          <p class="stack">TypeScript, Vapi.ai, Redis, AWS. Clip is an illustration.</p>
+          <a href="https://github.com/kush0o7/VoiceAI-medical">Code</a>
+        </div>
+      </section>
+
+      <section id="power" class="stop project" data-name="Power prices">
+        <video muted loop playsinline preload="none" poster="media/power.jpg" src="media/power.mp4" width="1200" height="750" aria-label="Chart of predicted and actual German power prices, 2024 to 2026"></video>
+        <div>
+          <h2>Power price forecaster</h2>
+          <p>Next-day price ranges for the German electricity market. Average error is 14.1 €/MWh, against 34.9 for a naive baseline.</p>
+          <p class="stack">Python, LightGBM, LASSO, SHAP.</p>
+          <a href="https://github.com/kush0o7/Case_study_Energy">Code</a>
+        </div>
+      </section>
+
+      <section id="betting" class="stop project" data-name="Betting model">
+        <video muted loop playsinline preload="none" poster="media/betting.jpg" src="media/betting.mp4" width="1200" height="750" aria-label="Model probabilities plotted against bookmaker odds"></video>
+        <div>
+          <h2>Betting model</h2>
+          <p>Compares a football model’s probabilities with bookmaker odds, match by match. It doesn’t beat the market yet.</p>
+          <p class="stack">XGBoost, Streamlit.</p>
+          <a href="https://github.com/kush0o7/Bet_Model">Code</a>
+        </div>
+      </section>
+
+      <section id="momentum" class="stop project" data-name="Momentum">
+        <video muted loop playsinline preload="none" poster="media/momentum.jpg" src="media/momentum.mp4" width="1200" height="750" aria-label="Buy and exit signals on a share price chart"></video>
+        <div>
+          <h2>Momentum strategy</h2>
+          <p>Buy and exit signals from moving-average crossovers, tested on daily price history.</p>
+          <p class="stack">Python, backtesting.</p>
+          <a href="https://github.com/kush0o7/Momentum_Following_Strategy">Code</a>
+        </div>
+      </section>
+
+      <section id="quantai" class="stop project" data-name="QuantAI">
+        <video muted loop playsinline preload="none" poster="media/quantai.jpg" src="media/quantai.mp4" width="1200" height="750" aria-label="Job posts being scored into signals of what a company plans"></video>
+        <div>
+          <h2>QuantAI</h2>
+          <p>Reads job postings for early signs of what a company is about to do. The clip uses made-up companies.</p>
+          <p class="stack">FastAPI, pgvector.</p>
+          <a href="https://github.com/kush0o7/QuantAI">Code</a>
+        </div>
+      </section>
+
+      <section id="worlds" class="stop project" data-name="WorldweLivein">
+        <video muted loop playsinline preload="none" poster="media/world.jpg" src="media/world.mp4" width="1200" height="750" aria-label="Clicking through scenarios in the WorldweLivein app"></video>
+        <div>
+          <h2>WorldweLivein</h2>
+          <p>Compares possible economic and political futures side by side, each anchored to a period in history.</p>
+          <p class="stack">React, TypeScript, Monte Carlo.</p>
+          <a href="https://worldwe-livein.vercel.app">Live app</a>
+          <a href="https://github.com/kush0o7/WorldweLivein">Code</a>
+        </div>
+      </section>
+
+  </main>
+  <script>
+    // play only the clips on screen; with reduced motion, leave them to the reader
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.4 });
+    document.querySelectorAll('video').forEach(v => still ? v.controls = true : seen.observe(v));
+  </script>
+</body>
+</html>
