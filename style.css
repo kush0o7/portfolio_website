@@ -252,3 +252,13 @@ body:not(.depth) #world > .art.float { display: none; }   /* 3D copies of the sh
 /* the painted shapes shift against the mouse, bigger ones further, so they feel nearer */
 .fx .depth .art.float { margin-left: calc(var(--mx, 0) * var(--s, 1) * -46px); margin-top: calc(var(--my, 0) * var(--s, 1) * -32px); transition: margin .5s ease-out; }
 .cause h2.painted + p { margin-top: 1rem; }
+
+/* Paint mode */
+#paint { width: 14px; height: 14px; padding: 0; align-self: center; border: 0; border-radius: 50%; background: conic-gradient(#e5351b, #f5c400, #1f9e89, #1f4fd8, #8b4fc2, #e5351b); opacity: .75; transition: opacity .3s, scale .3s; position: relative; }
+#paint::after { content: ''; position: absolute; inset: -12px; }           /* small to see, easy to tap */
+#paint:hover, #paint:focus-visible { opacity: 1; scale: 1.35; text-decoration: none; }
+#paint.mixing { animation: mixing .8s linear infinite; }
+@keyframes mixing { to { rotate: 1turn; } }
+.painted-site { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; border: 0; visibility: hidden; }
+@media (max-width: 52rem) { .top div { gap: .9rem; } }
+@media (max-width: 52rem) { .top { font-size: .8125rem; } .top a, .top button { white-space: nowrap; } .top div { gap: .7rem; } }
