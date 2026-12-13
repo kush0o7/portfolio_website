@@ -80,6 +80,28 @@
         </div>
       </section>
 
+      <section id="cause" class="stop cause" data-name="Cause">
+        <h2>Growing imperialism</h2>
+        <p class="why">I think everyone has the right to grow as a person, and to have more opportunities, not fewer, in this AI revolution.</p>
+        <div class="atlas">
+          <svg viewBox="0 0 800 500" role="img" aria-label="An imaginary map turning red as flags are planted on it; painting a country takes it back, with the word empire crossed out">
+            <defs>
+              <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter>
+              <clipPath id="land0"><path d="M520 90 L668 74 L742 148 L690 232 L592 210 L556 252 L522 176 Z"/></clipPath><clipPath id="land1"><path d="M330 96 L440 62 L500 108 L452 160 L372 170 Z"/></clipPath><clipPath id="land2"><path d="M356 198 L470 190 L516 262 L466 376 L402 340 L384 262 Z"/></clipPath><clipPath id="land3"><path d="M70 120 L150 70 L255 92 L268 165 L205 190 L226 250 L140 262 L96 205 Z"/></clipPath><clipPath id="land4"><path d="M150 290 L232 278 L262 335 L214 430 L170 396 Z"/></clipPath><clipPath id="land5"><path d="M620 318 L716 300 L746 368 L664 404 Z"/></clipPath>
+            </defs>
+            <g filter="url(#rough)">
+              <g class="stain"><circle cx="628" cy="140" r="0" clip-path="url(#land0)"/><circle cx="430" cy="110" r="0" clip-path="url(#land1)"/><circle cx="440" cy="262" r="0" clip-path="url(#land2)"/><circle cx="160" cy="150" r="0" clip-path="url(#land3)"/><circle cx="200" cy="340" r="0" clip-path="url(#land4)"/><circle cx="682" cy="352" r="0" clip-path="url(#land5)"/></g>
+              <path class="coast" d="M70 120 L150 70 L255 92 L268 165 L205 190 L226 250 L140 262 L96 205 Z M150 290 L232 278 L262 335 L214 430 L170 396 Z M330 96 L440 62 L500 108 L452 160 L372 170 Z M356 198 L470 190 L516 262 L466 376 L402 340 L384 262 Z M520 90 L668 74 L742 148 L690 232 L592 210 L556 252 L522 176 Z M620 318 L716 300 L746 368 L664 404 Z"/>
+              <g class="flag"><path d="M628 140 l-2 -46"/><path class="cloth" d="M626 94 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M430 110 l-2 -46"/><path class="cloth" d="M428 64 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M440 262 l-2 -46"/><path class="cloth" d="M438 216 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M160 150 l-2 -46"/><path class="cloth" d="M158 104 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M200 340 l-2 -46"/><path class="cloth" d="M198 294 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M682 352 l-2 -46"/><path class="cloth" d="M680 306 l32 8 l-30 14 Z"/></g>
+              <g class="word"><path pathLength="1" d="M130 442 h-34 v46 h34 M96 465 h26 M156 488 v-46 l20 28 l20 -28 v46 M222 488 v-46 h22 q18 12 0 24 h-22 M282 442 v46 M308 488 v-46 h22 q18 12 0 24 h-22 l32 22 M400 442 h-30 v46 h32 M370 465 h24"/>
+              <path class="strike" pathLength="1" d="M78 470 C180 452 300 484 424 456"/></g>
+            </g>
+          </svg>
+          <canvas width="800" height="500"></canvas>
+        </div>
+        <p class="hint">Paint a country to take it back.</p>
+      </section>
+
       <section id="contact" class="stop text" data-name="Contact">
         <img class="art" src="media/art/circle.png" alt="" data-at="0.29 -0.27 -100" data-s="1.3" data-m="0.22 -0.32">
         <img class="art" src="media/art/bone.png" alt="" data-at="-0.21 0.3 60" data-s="0.8" data-m="-0.27 0.24">
@@ -97,5 +119,6 @@
 
   <nav id="index" aria-label="Sections"></nav>
   <script src="path.js"></script>
+  <script src="cause.js"></script>
 </body>
 </html>

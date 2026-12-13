@@ -21,7 +21,8 @@
     [0.55, 0, -1300,      0, -30, 0],    // work: swing right
     [0.6, 0.6, -2500,     -24, -26, 0],  // experience: drop
     [-0.5, 0.2, -3700,    12, 28, -8],   // photos: swing left
-    [0, 0, -5300,         0, 0, 0],      // contact: straight in
+    [0.3, -0.55, -5000,   18, -22, 7],   // cause: climb and turn
+    [0, 0, -6500,         0, 0, 0],      // contact: straight in
   ];
 
   videos.forEach(v => {
