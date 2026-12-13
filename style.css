@@ -224,3 +224,30 @@ body:not(.depth) #world > .art.float { display: none; }   /* 3D copies of the sh
 @media (prefers-reduced-motion: reduce) { .go .word path { animation: none; } .flag { transition: none; } }
 .cause .why { max-width: 34rem; margin-inline: auto; }
 @media (max-width: 52rem) { .depth .cause { font-size: .875rem; } }
+
+/* Effects (only when fx.js runs and motion is welcome) */
+.fx h2.painted { position: relative; width: fit-content; max-width: 100%; }
+.fx .photos h2.painted, .fx .cause h2.painted { margin-inline: auto; }
+.fx h2 svg { position: absolute; left: -2%; bottom: -.45em; width: 104%; height: .5em; overflow: visible; fill: none; pointer-events: none; }
+.fx h2 path { stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .9s .35s ease-out, opacity 0s .35s; }
+.fx .in h2 path { stroke-dashoffset: 0; opacity: 1; }
+
+.fx .intro .word { display: inline-block; white-space: nowrap; }
+.fx .intro .word span { display: inline-block; transition: opacity .4s calc(var(--k) * 45ms), translate .7s calc(var(--k) * 45ms) cubic-bezier(.2,1.6,.4,1), rotate .7s calc(var(--k) * 45ms) cubic-bezier(.2,1.6,.4,1); }
+.fx .intro:not(.in) .word span { opacity: 0; translate: 0 -.8em; rotate: -18deg; }
+
+.fx .grid a, .fx .gallery figure, .fx .project > * { transition: opacity .5s calc(var(--k, 0) * 60ms), translate .8s calc(var(--k, 0) * 60ms) cubic-bezier(.2,.9,.3,1.2), transform .5s cubic-bezier(.2,.8,.2,1); }
+.fx .stop:not(.in) .grid a, .fx .stop:not(.in) .gallery figure { opacity: 0; translate: 0 48px; }
+.fx .project > div { --k: 2; }
+.fx .project:not(.in) > * { opacity: 0; translate: 0 40px; }
+
+.fx .lean { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.fx .grid a.lean:hover video, .fx .grid a.lean:focus-visible video { transform: scale(1.04); box-shadow: 0 22px 30px -20px rgb(0 0 0 / .4); }
+.fx .gallery img { transition: scale .35s, box-shadow .35s; }
+.fx .gallery img:hover { scale: 1.08; box-shadow: 0 30px 40px -20px rgb(0 0 0 / .5); }
+
+.fx .links a { background: linear-gradient(#e5351b, #e5351b) 0 100% / 0 .22em no-repeat; padding-bottom: .15em; transition: background-size .25s; }
+.fx .links a:hover, .fx .links a:focus-visible { background-size: 100% .22em; }
+
+/* the painted shapes shift against the mouse, bigger ones further, so they feel nearer */
+.fx .depth .art.float { margin-left: calc(var(--mx, 0) * var(--s, 1) * -46px); margin-top: calc(var(--my, 0) * var(--s, 1) * -32px); transition: margin .5s ease-out; }

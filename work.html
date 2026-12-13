@@ -127,5 +127,6 @@
     const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.4 });
     document.querySelectorAll('video').forEach(v => still ? v.controls = true : seen.observe(v));
   </script>
+  <script src="fx.js"></script>
 </body>
 </html>
