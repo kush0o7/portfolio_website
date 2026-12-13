@@ -214,7 +214,7 @@ body:not(.depth) #world > .art.float { display: none; }   /* 3D copies of the sh
 .cause p { color: var(--soft); margin-top: .5rem; }
 .atlas { position: relative; width: min(100%, 100vh, 46rem); margin: .5rem auto 0; }
 .atlas svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; opacity: .9; }
+.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; opacity: .9; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .stain circle { fill: #e5351b; transform-box: fill-box; transform-origin: center; }
 .coast { stroke: #141414; stroke-width: 7; }
 .flag path { stroke: #141414; stroke-width: 5; } .flag .cloth { fill: #f5c400; }
@@ -251,3 +251,4 @@ body:not(.depth) #world > .art.float { display: none; }   /* 3D copies of the sh
 
 /* the painted shapes shift against the mouse, bigger ones further, so they feel nearer */
 .fx .depth .art.float { margin-left: calc(var(--mx, 0) * var(--s, 1) * -46px); margin-top: calc(var(--my, 0) * var(--s, 1) * -32px); transition: margin .5s ease-out; }
+.cause h2.painted + p { margin-top: 1rem; }

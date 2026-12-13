@@ -4,7 +4,25 @@
   if (!art) return;
   const canvas = art.querySelector('canvas'), ink = canvas.getContext('2d');
   const stains = [...art.querySelectorAll('.stain circle')], flags = [...art.querySelectorAll('.flag')];
-  const shapes = [...art.querySelectorAll('clipPath path')].map(p => new Path2D(p.getAttribute('d')));
+
+  // Hand-drawn wobble, worked out once. A live SVG filter does the same job but struggles on phones.
+  const rough = path => {
+    const probe = path.cloneNode();
+    const d = path.getAttribute('d').split('M').filter(Boolean).map((part, k) => {
+      probe.setAttribute('d', 'M' + part);
+      const length = probe.getTotalLength(), steps = Math.max(2, Math.ceil(length / 9));
+      const points = Array.from({ length: steps + 1 }, (_, i) => {
+        const { x, y } = probe.getPointAtLength(length * i / steps);
+        const wobble = n => Math.sin((x + k) * n) * 2.6 + Math.sin((y - k) * n * 2.7) * 1.4;
+        return `${(x + wobble(0.11)).toFixed(1)} ${(y + wobble(0.17)).toFixed(1)}`;
+      });
+      return 'M' + points.join(' L') + (/z/i.test(part) ? ' Z' : '');
+    }).join(' ');
+    path.setAttribute('d', d);
+    return d;
+  };
+  art.querySelectorAll('.coast, .word path').forEach(rough);
+  const shapes = [...art.querySelectorAll('clipPath path')].map(p => new Path2D(rough(p)));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const colours = ['#1f4fd8', '#f5c400', '#141414'];
   const FULL = 190;                                   // radius that fills the largest country
@@ -17,7 +35,8 @@
     age = 0; draw();
   };
   const draw = () => lands.forEach(({ level }, i) => {
-    stains[i].setAttribute('r', level * FULL);
+    const r = String(Math.round(level * FULL));
+    if (stains[i].getAttribute('r') !== r) stains[i].setAttribute('r', r);   // redraw only what changed
     flags[i].classList.toggle('down', level < 0.25);
   });
   function tick(now) {
@@ -40,7 +59,10 @@
     else reset();
   }, { threshold: 0.6 }).observe(art);
 
-  const point = e => [e.offsetX * canvas.width / canvas.clientWidth, e.offsetY * canvas.height / canvas.clientHeight];
+  const point = e => {
+    const box = canvas.getBoundingClientRect();         // the screen is flat when you're on it
+    return [(e.clientX - box.left) * canvas.width / box.width, (e.clientY - box.top) * canvas.height / box.height];
+  };
   const push = ([x, y], amount) => shapes.forEach((shape, i) => {
     if (!ink.isPointInPath(shape, x, y)) return;
     lands[i].level = Math.max(0, lands[i].level - amount);
@@ -63,8 +85,11 @@
     for (let i = 0; i < 9; i++) blob(x + (Math.random() - 0.5) * 100, y + (Math.random() - 0.5) * 100, 2 + Math.random() * 6);
     push([x, y], 1);
   });
-  canvas.addEventListener('pointermove', e => {          // a mouse leaves a brush mark; fingers tap, so the page still scrolls
-    if (e.pointerType !== 'mouse') return;
+  const lift = () => { if (last) n++; last = null; };
+  canvas.addEventListener('pointerdown', e => { last = point(e); });
+  canvas.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') lift(); });
+  canvas.addEventListener('pointercancel', lift);        // an up-or-down swipe turns into scrolling
+  canvas.addEventListener('pointermove', e => {          // mouse moves and finger drags both leave a brush mark
     const p = point(e);
     if (last) {
       ink.strokeStyle = colours[n % colours.length]; ink.lineCap = 'round';
@@ -72,10 +97,10 @@
         ink.lineWidth = 3 + Math.random() * 7;
         ink.beginPath(); ink.moveTo(last[0] + off, last[1] + off / 2); ink.lineTo(p[0] + off, p[1] + off / 2); ink.stroke();
       }
-      push(p, Math.hypot(p[0] - last[0], p[1] - last[1]) / 150);
+      push(p, Math.hypot(p[0] - last[0], p[1] - last[1]) / (e.pointerType === 'mouse' ? 150 : 65));   // one finger swipe is enough
     }
     last = p;
   });
-  canvas.addEventListener('pointerleave', () => { last = null; n++; });
+  canvas.addEventListener('pointerleave', lift);
   reset();
 })();

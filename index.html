@@ -86,10 +86,9 @@
         <div class="atlas">
           <svg viewBox="0 0 800 500" role="img" aria-label="An imaginary map turning red as flags are planted on it; painting a country takes it back, with the word empire crossed out">
             <defs>
-              <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter>
               <clipPath id="land0"><path d="M520 90 L668 74 L742 148 L690 232 L592 210 L556 252 L522 176 Z"/></clipPath><clipPath id="land1"><path d="M330 96 L440 62 L500 108 L452 160 L372 170 Z"/></clipPath><clipPath id="land2"><path d="M356 198 L470 190 L516 262 L466 376 L402 340 L384 262 Z"/></clipPath><clipPath id="land3"><path d="M70 120 L150 70 L255 92 L268 165 L205 190 L226 250 L140 262 L96 205 Z"/></clipPath><clipPath id="land4"><path d="M150 290 L232 278 L262 335 L214 430 L170 396 Z"/></clipPath><clipPath id="land5"><path d="M620 318 L716 300 L746 368 L664 404 Z"/></clipPath>
             </defs>
-            <g filter="url(#rough)">
+            <g class="hand">
               <g class="stain"><circle cx="628" cy="140" r="0" clip-path="url(#land0)"/><circle cx="430" cy="110" r="0" clip-path="url(#land1)"/><circle cx="440" cy="262" r="0" clip-path="url(#land2)"/><circle cx="160" cy="150" r="0" clip-path="url(#land3)"/><circle cx="200" cy="340" r="0" clip-path="url(#land4)"/><circle cx="682" cy="352" r="0" clip-path="url(#land5)"/></g>
               <path class="coast" d="M70 120 L150 70 L255 92 L268 165 L205 190 L226 250 L140 262 L96 205 Z M150 290 L232 278 L262 335 L214 430 L170 396 Z M330 96 L440 62 L500 108 L452 160 L372 170 Z M356 198 L470 190 L516 262 L466 376 L402 340 L384 262 Z M520 90 L668 74 L742 148 L690 232 L592 210 L556 252 L522 176 Z M620 318 L716 300 L746 368 L664 404 Z"/>
               <g class="flag"><path d="M628 140 l-2 -46"/><path class="cloth" d="M626 94 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M430 110 l-2 -46"/><path class="cloth" d="M428 64 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M440 262 l-2 -46"/><path class="cloth" d="M438 216 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M160 150 l-2 -46"/><path class="cloth" d="M158 104 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M200 340 l-2 -46"/><path class="cloth" d="M198 294 l32 8 l-30 14 Z"/></g><g class="flag"><path d="M682 352 l-2 -46"/><path class="cloth" d="M680 306 l32 8 l-30 14 Z"/></g>
@@ -99,7 +98,6 @@
           </svg>
           <canvas width="800" height="500"></canvas>
         </div>
-        <p class="hint">Paint a country to take it back.</p>
       </section>
 
       <section id="contact" class="stop text" data-name="Contact">
